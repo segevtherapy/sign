@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חתימת מסמכים</title>
+<meta name="description" content="חתימה על מסמכים בטלפון. הכול נשאר על המכשיר.">
+<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17191f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="חתימות">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="nib" viewBox="0 0 48 48">
+      <path d="M24 3 L37 22 L30 41 H18 L11 22 Z" fill="currentColor"/>
+      <path d="M24 9 V27" stroke="var(--paper)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="24" cy="29" r="3.4" fill="var(--paper)"/>
+      <rect x="16" y="41" width="16" height="4" rx="1.5" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="seal"><svg><use href="#nib"/></svg></span>
+    <div>
+      <div class="brand-name">חתימת מסמכים</div>
+      <div class="brand-sub">הכול נשאר על המכשיר</div>
+    </div>
+  </div>
+  <nav class="seg">
+    <button class="tab active" data-view="sign">חתימה</button>
+    <button class="tab" data-view="profiles">חותמים</button>
+  </nav>
+</header>
+
+<!-- ===================== חתימה ===================== -->
+<main id="view-sign" class="view">
+  <section id="drop" class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">חותמים מכל מקום</div>
+      <h1>מסמך מחכה לחתימה?<br><em>בוחרים, בודקים, חתום.</em></h1>
+      <p class="lead">האפליקציה מוצאת במסמך איפה כתוב <b>שם</b>, <b>ת.ז</b>, <b>תפקיד</b>, <b>חתימה</b> ו<b>חותמת</b>, וממלאת אותם. המסמך לא נשלח לשום מקום.</p>
+    </div>
+    <label class="dropcard">
+      <input type="file" id="file" accept="application/pdf,.pdf,image/*">
+      <svg class="paper-art" viewBox="0 0 240 200" aria-hidden="true">
+        <g class="sheet back"><rect x="70" y="24" width="120" height="156" rx="6"/></g>
+        <g class="sheet front">
+          <rect x="50" y="14" width="120" height="156" rx="6"/>
+          <line x1="68" y1="40" x2="152" y2="40"/><line x1="68" y1="56" x2="140" y2="56"/>
+          <line x1="68" y1="72" x2="148" y2="72"/><line x1="68" y1="88" x2="120" y2="88"/>
+          <line class="sigline" x1="68" y1="142" x2="152" y2="142"/>
+          <path class="scribble" d="M72 136 C82 112, 92 150, 102 128 S120 116, 124 134 S142 126, 150 120"/>
+        </g>
+        <circle class="wax" cx="168" cy="150" r="20"/>
+        <circle class="wax-ring" cx="168" cy="150" r="13"/>
+      </svg>
+      <div class="drop-title">בחירת מסמך</div>
+      <div class="drop-sub">PDF או צילום של מסמך · מהקבצים או מהמצלמה</div>
+    </label>
+  </section>
+
+  <section id="editor" class="editor hidden">
+    <aside class="panel" id="sheet">
+      <button class="sheet-handle" id="sheetHandle" aria-label="פתיחה וסגירה של הלוח"><span></span></button>
+      <div class="sheet-summary">
+        <div class="doc-head">
+          <div class="doc-icon">PDF</div>
+          <div class="doc-name" id="docName"></div>
+        </div>
+        <button id="btnSignTop" class="primary compact"><svg><use href="#nib"/></svg>חתום</button>
+      </div>
+      <div class="sheet-body">
+        <div id="notice" class="notice hidden"></div>
+        <div class="sec">
+          <h3><span class="num">1</span>זוהה אוטומטית <span id="fieldCount" class="pill"></span></h3>
+          <div id="blocks"></div>
+        </div>
+        <div class="sec">
+          <h3><span class="num">2</span>הוספה ידנית</h3>
+          <p class="hint">בוחרים אדם, לוחצים על פריט ואז על המקום במסמך.</p>
+          <div id="people" class="people"></div>
+          <div id="chips" class="chips"></div>
+        </div>
+        <div class="sec">
+          <h3><span class="num">3</span>צבע הדיו</h3>
+          <div class="inks">
+            <label class="ink"><input type="radio" name="color" value="#000000" checked><span style="--ink:#141414"></span>שחור</label>
+            <label class="ink"><input type="radio" name="color" value="#1a3a8f"><span style="--ink:#1a3a8f"></span>כחול</label>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btnSign" class="primary"><svg><use href="#nib"/></svg>חתום ושמור</button>
+          <button id="btnNew" class="ghost">← מסמך אחר</button>
+        </div>
+      </div>
+    </aside>
+    <div class="desk"><div class="pages" id="pages"></div></div>
+    <div id="addHint" class="place-hint hidden">לחצו על המקום במסמך <button id="cancelPlace">ביטול</button></div>
+  </section>
+</main>
+
+<!-- ===================== חותמים ===================== -->
+<main id="view-profiles" class="view hidden">
+  <div class="profiles-head">
+    <div>
+      <div class="eyebrow">פנקס החותמים</div>
+      <h2>מי חותם אצלנו</h2>
+      <p class="hint">הפרטים נשמרים רק בטלפון הזה.</p>
+    </div>
+    <div class="head-actions">
+      <span id="saved" class="saved"></span>
+      <button id="addProfile" class="primary soft">+ חותם חדש</button>
+    </div>
+  </div>
+  <div class="transfer">
+    <div>
+      <b>העברת חותמים מהמחשב</b>
+      <p class="hint">במחשב: "פרטי החותמים", ואז "ייצוא לטלפון". שולחים את הקובץ לטלפון (AirDrop או מייל) ובוחרים אותו כאן.</p>
+    </div>
+    <div class="row">
+      <label class="btnlike small">ייבוא קובץ<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+      <button id="exportProfiles" class="small ghost">ייצוא</button>
+    </div>
+  </div>
+  <div class="card org-card" id="orgCard">
+    <div class="card-head">
+      <span class="avatar org-av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l8-4 8 4v12M9 20v-5h6v5"/></svg></span>
+      <div><div class="org-title">פרטי הארגון</div><div class="hint" style="margin:0">עמותה / חברה / רשות. משותף לכל החותמים.</div></div>
+    </div>
+    <div class="grid">
+      <label>שם הארגון<input data-o="name" placeholder="למשל: שם העמותה" autocomplete="off"></label>
+      <label>מספר עמותה / ח.פ / רשות<input data-o="number" inputmode="numeric" class="mono" autocomplete="off"></label>
+    </div>
+  </div>
+  <div id="profiles" class="profiles"></div>
+</main>
+
+<!-- ===================== חלונות ===================== -->
+<div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+<div id="busy" class="busy hidden">
+  <svg class="writing" viewBox="0 0 160 60" aria-hidden="true"><path d="M8 40 C24 8, 36 56, 52 28 S76 14, 82 38 S104 30, 116 22 S140 34, 152 26"/></svg>
+  <div id="busyText">מעבד…</div>
+</div>
+
+<template id="tplProfile">
+  <div class="card profile">
+    <div class="card-head">
+      <span class="avatar"></span>
+      <input class="label-in" data-k="label" placeholder="כינוי (למשל: אני)">
+      <button class="del icon-btn" title="מחק חותם">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="grid">
+      <label>שם פרטי<input data-k="first_name" autocomplete="off"></label>
+      <label>שם משפחה<input data-k="last_name" autocomplete="off"></label>
+      <label class="wide">שם מלא <span class="opt">אם ריק: שם פרטי + שם משפחה</span><input data-k="full_name" autocomplete="off"></label>
+      <label>תפקיד<input data-k="role" autocomplete="off"></label>
+      <label>ת.ז<input data-k="id_number" inputmode="numeric" class="mono" autocomplete="off"></label>
+    </div>
+    <div class="imgs">
+      <div class="imgbox" data-img="signature">
+        <div class="imgtitle">חתימה</div>
+        <div class="preview sig"></div>
+        <div class="row">
+          <button class="draw small">✍ ציור</button>
+          <label class="small btnlike">העלאה<input type="file" accept="image/*" hidden></label>
+          <button class="clear small ghost">ניקוי</button>
+        </div>
+      </div>
+      <div class="imgbox" data-img="stamp">
+        <div class="imgtitle">חותמת</div>
+        <div class="preview"></div>
+        <div class="row">
+          <label class="small btnlike">העלאה<input type="file" accept="image/*" hidden></label>
+          <button class="clear small ghost">ניקוי</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="lib/pdf.min.js"></script>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/fontkit.umd.min.js"></script>
+<script src="detect.js"></script>
+<script src="pdfout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
